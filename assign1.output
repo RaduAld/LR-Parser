@@ -1,0 +1,511 @@
+Terminals which are not used
+
+   MODULO
+   INTERO
+   COLON
+
+
+Grammar
+
+    0 $accept: source $end
+
+    1 source: list
+
+    2 list: list assign SEMICOLON
+    3     | assign SEMICOLON
+
+    4 assign: VAR ASSIGN assign
+    5       | expr_add
+
+    6 expr_add: expr_add PLUS expr_mult
+    7         | expr_add MINUS expr_mult
+    8         | expr_add LBRACKET assign RBRACKET
+    9         | expr_mult
+
+   10 expr_mult: expr_mult MULT expr_pow
+   11          | expr_mult DIV expr_pow
+   12          | expr_pow
+
+   13 expr_pow: terminal EXPON expr_pow
+   14         | terminal
+
+   15 terminal: ENTIER
+   16         | VAR
+   17         | LB assign RB
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256)
+ENTIER (258) 15
+VAR (259) 4 16
+PLUS (260) 6
+MINUS (261) 7
+MULT (262) 10
+DIV (263) 11
+EXPON (264) 13
+SEMICOLON (265) 2 3
+LB (266) 17
+RB (267) 17
+MODULO (268)
+ASSIGN (269) 4
+INTERO (270)
+COLON (271)
+LBRACKET (272) 8
+RBRACKET (273) 8
+
+
+Nonterminals, with rules where they appear
+
+$accept (19)
+    on left: 0
+source (20)
+    on left: 1, on right: 0
+list (21)
+    on left: 2 3, on right: 1 2
+assign (22)
+    on left: 4 5, on right: 2 3 4 8 17
+expr_add (23)
+    on left: 6 7 8 9, on right: 5 6 7 8
+expr_mult (24)
+    on left: 10 11 12, on right: 6 7 9 10 11
+expr_pow (25)
+    on left: 13 14, on right: 10 11 12 13
+terminal (26)
+    on left: 15 16 17, on right: 13 14
+
+
+state 0
+
+    0 $accept: . source $end
+    1 source: . list
+    2 list: . list assign SEMICOLON
+    3     | . assign SEMICOLON
+    4 assign: . VAR ASSIGN assign
+    5       | . expr_add
+    6 expr_add: . expr_add PLUS expr_mult
+    7         | . expr_add MINUS expr_mult
+    8         | . expr_add LBRACKET assign RBRACKET
+    9         | . expr_mult
+   10 expr_mult: . expr_mult MULT expr_pow
+   11          | . expr_mult DIV expr_pow
+   12          | . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    source     go to state 4
+    list       go to state 5
+    assign     go to state 6
+    expr_add   go to state 7
+    expr_mult  go to state 8
+    expr_pow   go to state 9
+    terminal   go to state 10
+
+
+state 1
+
+   15 terminal: ENTIER .
+
+    $default  reduce using rule 15 (terminal)
+
+
+state 2
+
+    4 assign: VAR . ASSIGN assign
+   16 terminal: VAR .  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB, LBRACKET, RBRACKET]
+
+    ASSIGN  shift, and go to state 11
+
+    $default  reduce using rule 16 (terminal)
+
+
+state 3
+
+    4 assign: . VAR ASSIGN assign
+    5       | . expr_add
+    6 expr_add: . expr_add PLUS expr_mult
+    7         | . expr_add MINUS expr_mult
+    8         | . expr_add LBRACKET assign RBRACKET
+    9         | . expr_mult
+   10 expr_mult: . expr_mult MULT expr_pow
+   11          | . expr_mult DIV expr_pow
+   12          | . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+   17         | LB . assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    assign     go to state 12
+    expr_add   go to state 7
+    expr_mult  go to state 8
+    expr_pow   go to state 9
+    terminal   go to state 10
+
+
+state 4
+
+    0 $accept: source . $end
+
+    $end  shift, and go to state 13
+
+
+state 5
+
+    1 source: list .  [$end]
+    2 list: list . assign SEMICOLON
+    4 assign: . VAR ASSIGN assign
+    5       | . expr_add
+    6 expr_add: . expr_add PLUS expr_mult
+    7         | . expr_add MINUS expr_mult
+    8         | . expr_add LBRACKET assign RBRACKET
+    9         | . expr_mult
+   10 expr_mult: . expr_mult MULT expr_pow
+   11          | . expr_mult DIV expr_pow
+   12          | . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    $default  reduce using rule 1 (source)
+
+    assign     go to state 14
+    expr_add   go to state 7
+    expr_mult  go to state 8
+    expr_pow   go to state 9
+    terminal   go to state 10
+
+
+state 6
+
+    3 list: assign . SEMICOLON
+
+    SEMICOLON  shift, and go to state 15
+
+
+state 7
+
+    5 assign: expr_add .  [SEMICOLON, RB, RBRACKET]
+    6 expr_add: expr_add . PLUS expr_mult
+    7         | expr_add . MINUS expr_mult
+    8         | expr_add . LBRACKET assign RBRACKET
+
+    PLUS      shift, and go to state 16
+    MINUS     shift, and go to state 17
+    LBRACKET  shift, and go to state 18
+
+    $default  reduce using rule 5 (assign)
+
+
+state 8
+
+    9 expr_add: expr_mult .  [PLUS, MINUS, SEMICOLON, RB, LBRACKET, RBRACKET]
+   10 expr_mult: expr_mult . MULT expr_pow
+   11          | expr_mult . DIV expr_pow
+
+    MULT  shift, and go to state 19
+    DIV   shift, and go to state 20
+
+    $default  reduce using rule 9 (expr_add)
+
+
+state 9
+
+   12 expr_mult: expr_pow .
+
+    $default  reduce using rule 12 (expr_mult)
+
+
+state 10
+
+   13 expr_pow: terminal . EXPON expr_pow
+   14         | terminal .  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, LBRACKET, RBRACKET]
+
+    EXPON  shift, and go to state 21
+
+    $default  reduce using rule 14 (expr_pow)
+
+
+state 11
+
+    4 assign: . VAR ASSIGN assign
+    4       | VAR ASSIGN . assign
+    5       | . expr_add
+    6 expr_add: . expr_add PLUS expr_mult
+    7         | . expr_add MINUS expr_mult
+    8         | . expr_add LBRACKET assign RBRACKET
+    9         | . expr_mult
+   10 expr_mult: . expr_mult MULT expr_pow
+   11          | . expr_mult DIV expr_pow
+   12          | . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    assign     go to state 22
+    expr_add   go to state 7
+    expr_mult  go to state 8
+    expr_pow   go to state 9
+    terminal   go to state 10
+
+
+state 12
+
+   17 terminal: LB assign . RB
+
+    RB  shift, and go to state 23
+
+
+state 13
+
+    0 $accept: source $end .
+
+    $default  accept
+
+
+state 14
+
+    2 list: list assign . SEMICOLON
+
+    SEMICOLON  shift, and go to state 24
+
+
+state 15
+
+    3 list: assign SEMICOLON .
+
+    $default  reduce using rule 3 (list)
+
+
+state 16
+
+    6 expr_add: expr_add PLUS . expr_mult
+   10 expr_mult: . expr_mult MULT expr_pow
+   11          | . expr_mult DIV expr_pow
+   12          | . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 25
+    LB      shift, and go to state 3
+
+    expr_mult  go to state 26
+    expr_pow   go to state 9
+    terminal   go to state 10
+
+
+state 17
+
+    7 expr_add: expr_add MINUS . expr_mult
+   10 expr_mult: . expr_mult MULT expr_pow
+   11          | . expr_mult DIV expr_pow
+   12          | . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 25
+    LB      shift, and go to state 3
+
+    expr_mult  go to state 27
+    expr_pow   go to state 9
+    terminal   go to state 10
+
+
+state 18
+
+    4 assign: . VAR ASSIGN assign
+    5       | . expr_add
+    6 expr_add: . expr_add PLUS expr_mult
+    7         | . expr_add MINUS expr_mult
+    8         | . expr_add LBRACKET assign RBRACKET
+    8         | expr_add LBRACKET . assign RBRACKET
+    9         | . expr_mult
+   10 expr_mult: . expr_mult MULT expr_pow
+   11          | . expr_mult DIV expr_pow
+   12          | . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    assign     go to state 28
+    expr_add   go to state 7
+    expr_mult  go to state 8
+    expr_pow   go to state 9
+    terminal   go to state 10
+
+
+state 19
+
+   10 expr_mult: expr_mult MULT . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 25
+    LB      shift, and go to state 3
+
+    expr_pow  go to state 29
+    terminal  go to state 10
+
+
+state 20
+
+   11 expr_mult: expr_mult DIV . expr_pow
+   13 expr_pow: . terminal EXPON expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 25
+    LB      shift, and go to state 3
+
+    expr_pow  go to state 30
+    terminal  go to state 10
+
+
+state 21
+
+   13 expr_pow: . terminal EXPON expr_pow
+   13         | terminal EXPON . expr_pow
+   14         | . terminal
+   15 terminal: . ENTIER
+   16         | . VAR
+   17         | . LB assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 25
+    LB      shift, and go to state 3
+
+    expr_pow  go to state 31
+    terminal  go to state 10
+
+
+state 22
+
+    4 assign: VAR ASSIGN assign .
+
+    $default  reduce using rule 4 (assign)
+
+
+state 23
+
+   17 terminal: LB assign RB .
+
+    $default  reduce using rule 17 (terminal)
+
+
+state 24
+
+    2 list: list assign SEMICOLON .
+
+    $default  reduce using rule 2 (list)
+
+
+state 25
+
+   16 terminal: VAR .
+
+    $default  reduce using rule 16 (terminal)
+
+
+state 26
+
+    6 expr_add: expr_add PLUS expr_mult .  [PLUS, MINUS, SEMICOLON, RB, LBRACKET, RBRACKET]
+   10 expr_mult: expr_mult . MULT expr_pow
+   11          | expr_mult . DIV expr_pow
+
+    MULT  shift, and go to state 19
+    DIV   shift, and go to state 20
+
+    $default  reduce using rule 6 (expr_add)
+
+
+state 27
+
+    7 expr_add: expr_add MINUS expr_mult .  [PLUS, MINUS, SEMICOLON, RB, LBRACKET, RBRACKET]
+   10 expr_mult: expr_mult . MULT expr_pow
+   11          | expr_mult . DIV expr_pow
+
+    MULT  shift, and go to state 19
+    DIV   shift, and go to state 20
+
+    $default  reduce using rule 7 (expr_add)
+
+
+state 28
+
+    8 expr_add: expr_add LBRACKET assign . RBRACKET
+
+    RBRACKET  shift, and go to state 32
+
+
+state 29
+
+   10 expr_mult: expr_mult MULT expr_pow .
+
+    $default  reduce using rule 10 (expr_mult)
+
+
+state 30
+
+   11 expr_mult: expr_mult DIV expr_pow .
+
+    $default  reduce using rule 11 (expr_mult)
+
+
+state 31
+
+   13 expr_pow: terminal EXPON expr_pow .
+
+    $default  reduce using rule 13 (expr_pow)
+
+
+state 32
+
+    8 expr_add: expr_add LBRACKET assign RBRACKET .
+
+    $default  reduce using rule 8 (expr_add)

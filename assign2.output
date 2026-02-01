@@ -1,0 +1,555 @@
+Terminals which are not used
+
+   MODULO
+   INTERO
+   COLON
+
+
+Grammar
+
+    0 $accept: prog $end
+
+    1 prog: list
+
+    2 list: list expr SEMICOLON
+    3     | expr SEMICOLON
+
+    4 expr: ENTIER
+    5     | VAR
+    6     | LB expr RB
+    7     | VAR ASSIGN expr
+    8     | expr PLUS expr
+    9     | expr MINUS expr
+   10     | expr MULT expr
+   11     | expr DIV expr
+   12     | expr EXPON expr
+   13     | expr LBRACKET expr RBRACKET
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256)
+ENTIER (258) 4
+VAR (259) 5 7
+PLUS (260) 8
+MINUS (261) 9
+MULT (262) 10
+DIV (263) 11
+EXPON (264) 12
+SEMICOLON (265) 2 3
+LB (266) 6
+RB (267) 6
+MODULO (268)
+ASSIGN (269) 7
+INTERO (270)
+COLON (271)
+RBRACKET (272) 13
+LBRACKET (273) 13
+
+
+Nonterminals, with rules where they appear
+
+$accept (19)
+    on left: 0
+prog (20)
+    on left: 1, on right: 0
+list (21)
+    on left: 2 3, on right: 1 2
+expr (22)
+    on left: 4 5 6 7 8 9 10 11 12 13, on right: 2 3 6 7 8 9 10 11 12
+    13
+
+
+state 0
+
+    0 $accept: . prog $end
+    1 prog: . list
+    2 list: . list expr SEMICOLON
+    3     | . expr SEMICOLON
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    prog  go to state 4
+    list  go to state 5
+    expr  go to state 6
+
+
+state 1
+
+    4 expr: ENTIER .
+
+    $default  reduce using rule 4 (expr)
+
+
+state 2
+
+    5 expr: VAR .  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB, RBRACKET, LBRACKET]
+    7     | VAR . ASSIGN expr
+
+    ASSIGN  shift, and go to state 7
+
+    $default  reduce using rule 5 (expr)
+
+
+state 3
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    6     | LB . expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 8
+
+
+state 4
+
+    0 $accept: prog . $end
+
+    $end  shift, and go to state 9
+
+
+state 5
+
+    1 prog: list .  [$end]
+    2 list: list . expr SEMICOLON
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    $default  reduce using rule 1 (prog)
+
+    expr  go to state 10
+
+
+state 6
+
+    3 list: expr . SEMICOLON
+    8 expr: expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    PLUS       shift, and go to state 11
+    MINUS      shift, and go to state 12
+    MULT       shift, and go to state 13
+    DIV        shift, and go to state 14
+    EXPON      shift, and go to state 15
+    SEMICOLON  shift, and go to state 16
+    LBRACKET   shift, and go to state 17
+
+
+state 7
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    7     | VAR ASSIGN . expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 18
+
+
+state 8
+
+    6 expr: LB expr . RB
+    8     | expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    PLUS      shift, and go to state 11
+    MINUS     shift, and go to state 12
+    MULT      shift, and go to state 13
+    DIV       shift, and go to state 14
+    EXPON     shift, and go to state 15
+    RB        shift, and go to state 19
+    LBRACKET  shift, and go to state 17
+
+
+state 9
+
+    0 $accept: prog $end .
+
+    $default  accept
+
+
+state 10
+
+    2 list: list expr . SEMICOLON
+    8 expr: expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    PLUS       shift, and go to state 11
+    MINUS      shift, and go to state 12
+    MULT       shift, and go to state 13
+    DIV        shift, and go to state 14
+    EXPON      shift, and go to state 15
+    SEMICOLON  shift, and go to state 20
+    LBRACKET   shift, and go to state 17
+
+
+state 11
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    8     | expr PLUS . expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 21
+
+
+state 12
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+    9     | expr MINUS . expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 22
+
+
+state 13
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   10     | expr MULT . expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 23
+
+
+state 14
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   11     | expr DIV . expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 24
+
+
+state 15
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   12     | expr EXPON . expr
+   13     | . expr LBRACKET expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 25
+
+
+state 16
+
+    3 list: expr SEMICOLON .
+
+    $default  reduce using rule 3 (list)
+
+
+state 17
+
+    4 expr: . ENTIER
+    5     | . VAR
+    6     | . LB expr RB
+    7     | . VAR ASSIGN expr
+    8     | . expr PLUS expr
+    9     | . expr MINUS expr
+   10     | . expr MULT expr
+   11     | . expr DIV expr
+   12     | . expr EXPON expr
+   13     | . expr LBRACKET expr RBRACKET
+   13     | expr LBRACKET . expr RBRACKET
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    LB      shift, and go to state 3
+
+    expr  go to state 26
+
+
+state 18
+
+    7 expr: VAR ASSIGN expr .  [SEMICOLON, RB, RBRACKET]
+    8     | expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    PLUS      shift, and go to state 11
+    MINUS     shift, and go to state 12
+    MULT      shift, and go to state 13
+    DIV       shift, and go to state 14
+    EXPON     shift, and go to state 15
+    LBRACKET  shift, and go to state 17
+
+    $default  reduce using rule 7 (expr)
+
+    Conflict between rule 7 and token PLUS resolved as shift (ASSIGN < PLUS).
+    Conflict between rule 7 and token MINUS resolved as shift (ASSIGN < MINUS).
+    Conflict between rule 7 and token MULT resolved as shift (ASSIGN < MULT).
+    Conflict between rule 7 and token DIV resolved as shift (ASSIGN < DIV).
+    Conflict between rule 7 and token EXPON resolved as shift (ASSIGN < EXPON).
+    Conflict between rule 7 and token LBRACKET resolved as shift (ASSIGN < LBRACKET).
+
+
+state 19
+
+    6 expr: LB expr RB .
+
+    $default  reduce using rule 6 (expr)
+
+
+state 20
+
+    2 list: list expr SEMICOLON .
+
+    $default  reduce using rule 2 (list)
+
+
+state 21
+
+    8 expr: expr . PLUS expr  [PLUS, MINUS, SEMICOLON, RB, RBRACKET, LBRACKET]
+    8     | expr PLUS expr .  [PLUS, MINUS, SEMICOLON, RB, RBRACKET, LBRACKET]
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    MULT   shift, and go to state 13
+    DIV    shift, and go to state 14
+    EXPON  shift, and go to state 15
+
+    $default  reduce using rule 8 (expr)
+
+    Conflict between rule 8 and token PLUS resolved as reduce (%left PLUS).
+    Conflict between rule 8 and token MINUS resolved as reduce (%left MINUS).
+    Conflict between rule 8 and token MULT resolved as shift (PLUS < MULT).
+    Conflict between rule 8 and token DIV resolved as shift (PLUS < DIV).
+    Conflict between rule 8 and token EXPON resolved as shift (PLUS < EXPON).
+    Conflict between rule 8 and token LBRACKET resolved as reduce (LBRACKET < PLUS).
+
+
+state 22
+
+    8 expr: expr . PLUS expr
+    9     | expr . MINUS expr  [PLUS, MINUS, SEMICOLON, RB, RBRACKET, LBRACKET]
+    9     | expr MINUS expr .  [PLUS, MINUS, SEMICOLON, RB, RBRACKET, LBRACKET]
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    MULT   shift, and go to state 13
+    DIV    shift, and go to state 14
+    EXPON  shift, and go to state 15
+
+    $default  reduce using rule 9 (expr)
+
+    Conflict between rule 9 and token PLUS resolved as reduce (%left PLUS).
+    Conflict between rule 9 and token MINUS resolved as reduce (%left MINUS).
+    Conflict between rule 9 and token MULT resolved as shift (MINUS < MULT).
+    Conflict between rule 9 and token DIV resolved as shift (MINUS < DIV).
+    Conflict between rule 9 and token EXPON resolved as shift (MINUS < EXPON).
+    Conflict between rule 9 and token LBRACKET resolved as reduce (LBRACKET < MINUS).
+
+
+state 23
+
+    8 expr: expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, RBRACKET, LBRACKET]
+   10     | expr MULT expr .  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, RBRACKET, LBRACKET]
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    EXPON  shift, and go to state 15
+
+    $default  reduce using rule 10 (expr)
+
+    Conflict between rule 10 and token PLUS resolved as reduce (PLUS < MULT).
+    Conflict between rule 10 and token MINUS resolved as reduce (MINUS < MULT).
+    Conflict between rule 10 and token MULT resolved as reduce (%left MULT).
+    Conflict between rule 10 and token DIV resolved as reduce (%left DIV).
+    Conflict between rule 10 and token EXPON resolved as shift (MULT < EXPON).
+    Conflict between rule 10 and token LBRACKET resolved as reduce (LBRACKET < MULT).
+
+
+state 24
+
+    8 expr: expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, RBRACKET, LBRACKET]
+   11     | expr DIV expr .  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, RBRACKET, LBRACKET]
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+
+    EXPON  shift, and go to state 15
+
+    $default  reduce using rule 11 (expr)
+
+    Conflict between rule 11 and token PLUS resolved as reduce (PLUS < DIV).
+    Conflict between rule 11 and token MINUS resolved as reduce (MINUS < DIV).
+    Conflict between rule 11 and token MULT resolved as reduce (%left MULT).
+    Conflict between rule 11 and token DIV resolved as reduce (%left DIV).
+    Conflict between rule 11 and token EXPON resolved as shift (DIV < EXPON).
+    Conflict between rule 11 and token LBRACKET resolved as reduce (LBRACKET < DIV).
+
+
+state 25
+
+    8 expr: expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, RBRACKET, LBRACKET]
+   12     | expr EXPON expr .  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, RBRACKET, LBRACKET]
+   13     | expr . LBRACKET expr RBRACKET
+
+    EXPON  shift, and go to state 15
+
+    $default  reduce using rule 12 (expr)
+
+    Conflict between rule 12 and token PLUS resolved as reduce (PLUS < EXPON).
+    Conflict between rule 12 and token MINUS resolved as reduce (MINUS < EXPON).
+    Conflict between rule 12 and token MULT resolved as reduce (MULT < EXPON).
+    Conflict between rule 12 and token DIV resolved as reduce (DIV < EXPON).
+    Conflict between rule 12 and token EXPON resolved as shift (%right EXPON).
+    Conflict between rule 12 and token LBRACKET resolved as reduce (LBRACKET < EXPON).
+
+
+state 26
+
+    8 expr: expr . PLUS expr
+    9     | expr . MINUS expr
+   10     | expr . MULT expr
+   11     | expr . DIV expr
+   12     | expr . EXPON expr
+   13     | expr . LBRACKET expr RBRACKET
+   13     | expr LBRACKET expr . RBRACKET
+
+    PLUS      shift, and go to state 11
+    MINUS     shift, and go to state 12
+    MULT      shift, and go to state 13
+    DIV       shift, and go to state 14
+    EXPON     shift, and go to state 15
+    RBRACKET  shift, and go to state 27
+    LBRACKET  shift, and go to state 17
+
+
+state 27
+
+   13 expr: expr LBRACKET expr RBRACKET .
+
+    $default  reduce using rule 13 (expr)
